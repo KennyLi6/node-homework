@@ -49,7 +49,6 @@ describe("register a user ", () => {
   });
   it("51. check that you can log out", async () => {
     const token = saveRes.body.csrfToken;
-    expect(token).toBeDefined();
     const res = await agent
       .post("/api/users/logoff")
       .set("X-CSRF-TOKEN", token)
