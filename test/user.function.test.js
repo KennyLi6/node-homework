@@ -56,7 +56,7 @@ describe("register a user ", () => {
       .send();
     expect(res.status).toBe(200);
   });
-  it("52. check if you are really logged ouy", async () => {
+  it("52. check if you are really logged out", async () => {
     const res = await agent.get("/api/tasks");
     expect(res.status).toBe(401);
   });

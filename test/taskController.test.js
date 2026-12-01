@@ -113,7 +113,7 @@ describe("test getting created tasks", () => {
   it("23. title in the first array object is as expected", () => {
     expect(saveData.tasks[0].title).toBe("first task");
   });
-  it("24. title in the first array object is as expected", () => {
+  it("24. userId is not saved in task array", () => {
     expect(saveData.tasks[0].userId).not.toBeDefined();
   });
   it("25. getting list of tasks using userId from user2 return 404", async () => {
