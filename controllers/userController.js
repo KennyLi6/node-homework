@@ -1,5 +1,6 @@
 const { userSchema } = require("../validation/userSchema");
 const prisma = require("../db/prisma");
+const StatusCodes = require("http-status-codes");
 
 const crypto = require("crypto");
 const util = require("util");
