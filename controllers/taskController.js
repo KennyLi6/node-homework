@@ -142,15 +142,15 @@ const bulkCreate = async (req, res, next) => {
 }
 
 const bulkDelete = async (req, res, next) => {
-    const { taskIds } = req.body;
+    const { ids } = req.body;
 
-    if (!Array.isArray(taskIds) || taskIds.length === 0) {
+    if (!Array.isArray(ids) || ids.length === 0) {
         return res.status(400).json({
             error: "Invalid request data"
         });
     }
 
-    const uniqueIds = [...new Set(taskIds)];
+    const uniqueIds = [...new Set(ids)];
 
     try {
         const result = await prisma.task.deleteMany({
@@ -162,7 +162,7 @@ const bulkDelete = async (req, res, next) => {
 
         res.status(200).json({
             message: "Success",
-            tasksCreated: result.count,
+            tasksDeleted: result.count,
             totalRequested: uniqueIds.length
         })
     } catch (err) {
