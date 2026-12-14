@@ -1,1 +1,13 @@
 https://node-homework-byx7.onrender.com/
+
+I added the bulk delete path for the final project.  
+To test it, send a DELETE request to https://node-homework-byx7.onrender.com/api/tasks/bulk,
+include the X-CSRF-TOKEN header and format the body of the response in this format:
+{
+    ids: [
+        id1,
+        id2,
+        ...,
+    ]
+}
+
